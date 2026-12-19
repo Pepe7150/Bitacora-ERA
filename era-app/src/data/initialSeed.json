@@ -1,0 +1,1760 @@
+{
+  "equipment": [
+    {
+      "id": "cil-2",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23549",
+      "internalNumber": "BM-01",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "XX/23",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-3",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "OK239310",
+      "internalNumber": "BM-02",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CABINA"
+    },
+    {
+      "id": "cil-4",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23460",
+      "internalNumber": "BM-03",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "2023-05-01",
+      "status": "No Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-5",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23421",
+      "internalNumber": "BM-06",
+      "lastInspection": "2026-10-27",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-6",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23357",
+      "internalNumber": "BM-07",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "SIN PRUEBA",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-7",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23420",
+      "internalNumber": "BM-08",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA"
+    },
+    {
+      "id": "cil-8",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23426",
+      "internalNumber": "BM-09",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "SIN PILAS",
+      "location": "B-7 CORTINA"
+    },
+    {
+      "id": "cil-9",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23080",
+      "internalNumber": "BM-10",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2023-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-10",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23580",
+      "internalNumber": "BM-11",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-11",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23548",
+      "internalNumber": "BM-12",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2023-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-12",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23391",
+      "internalNumber": "BM-13",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2023-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA"
+    },
+    {
+      "id": "cil-13",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "OK 286405",
+      "internalNumber": "BM-14",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2017-06-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-14",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT21102",
+      "internalNumber": "BM-15",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2023-06-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA"
+    },
+    {
+      "id": "cil-15",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "",
+      "internalNumber": "BM-17",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-16",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT22362",
+      "internalNumber": "BM-18",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA"
+    },
+    {
+      "id": "cil-17",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "",
+      "internalNumber": "BM-19",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "NUMERO INTERNO",
+      "location": "B-7 CORTINA"
+    },
+    {
+      "id": "cil-18",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23181",
+      "internalNumber": "BM-20",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2023-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-19",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23285",
+      "internalNumber": "BM-21",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2023-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA"
+    },
+    {
+      "id": "cil-20",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "",
+      "internalNumber": "BM-23",
+      "lastInspection": "2026-10-27",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA"
+    },
+    {
+      "id": "cil-21",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "",
+      "internalNumber": "BM-24",
+      "lastInspection": "2026-10-27",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA"
+    },
+    {
+      "id": "cil-22",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "",
+      "internalNumber": "BM-25",
+      "lastInspection": "2026-10-27",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-23",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23784",
+      "internalNumber": "BM-26",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SIN UBICACION"
+    },
+    {
+      "id": "cil-24",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT22225",
+      "internalNumber": "BM-27",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-25",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23300",
+      "internalNumber": "BM-32",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "Sello prueba hidroestatica ilegible",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-26",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23188",
+      "internalNumber": "BM-33",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "04/20XX",
+      "status": "Por Revisar",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-27",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "ACU235553",
+      "internalNumber": "BMG01",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CABINA"
+    },
+    {
+      "id": "cil-28",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "ACU533079",
+      "internalNumber": "BMG02",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2025-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-29",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "AGD70707",
+      "internalNumber": "BMG03",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2025-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-30",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "AGD70646",
+      "internalNumber": "BMG04",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2025-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-31",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "AGD70712",
+      "internalNumber": "BMG05",
+      "lastInspection": "2026-12-15",
+      "hydrostaticTest": "2025-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-32",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "AGD70640",
+      "internalNumber": "BMG06",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-33",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "AGD70648",
+      "internalNumber": "BMG07",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2025-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-34",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "AGD70628",
+      "internalNumber": "BMG08",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "2025-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-35",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "AGD70704",
+      "internalNumber": "BMG09",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2025-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-36",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "AGD70631",
+      "internalNumber": "BMG10",
+      "lastInspection": "2026-12-15",
+      "hydrostaticTest": "2025-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-37",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "ACU611482",
+      "internalNumber": "BMG13",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-38",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "ACU611564",
+      "internalNumber": "BMG14",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-39",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL1960295",
+      "internalNumber": "BS01",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-40",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL1960348",
+      "internalNumber": "BS03",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-41",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL1960676",
+      "internalNumber": "BS06",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-42",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL1960592",
+      "internalNumber": "BS09",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "",
+      "status": "No Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-43",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL1960695",
+      "internalNumber": "BS10",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2026-05-01",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-44",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL1959681",
+      "internalNumber": "BS12",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-45",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL1959726",
+      "internalNumber": "BS14",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-46",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL1959454",
+      "internalNumber": "BS16",
+      "lastInspection": "2026-12-15",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-47",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL19599409",
+      "internalNumber": "BS18",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "NUMERO INTERNO INCOMPLETO",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-48",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "ACT23501",
+      "internalNumber": "",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "B-7 CABINA"
+    },
+    {
+      "id": "cil-49",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "ACU624453",
+      "internalNumber": "",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-50",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "ACU636733",
+      "internalNumber": "",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-51",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "ACU637400",
+      "internalNumber": "",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-52",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "ACU637656",
+      "internalNumber": "",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-53",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "ACU637822",
+      "internalNumber": "",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-54",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "AGD104171",
+      "internalNumber": "",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SIN UBICACION"
+    },
+    {
+      "id": "cil-55",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "AGD104197",
+      "internalNumber": "",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SIN UBICACION"
+    },
+    {
+      "id": "cil-56",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "AGD104218",
+      "internalNumber": "",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-57",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "AGD144199",
+      "internalNumber": "",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-58",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL1959685",
+      "internalNumber": "",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-59",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL1960675",
+      "internalNumber": "",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-60",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "ON142732",
+      "internalNumber": "",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "SIN PRUEBA",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-61",
+      "type": "Cilindro",
+      "model": "MSA G1",
+      "serialNumber": "TC3CCM310",
+      "internalNumber": "",
+      "lastInspection": "2026-10-26",
+      "hydrostaticTest": "",
+      "status": "Operativo",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-62",
+      "type": "Cilindro",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "OK286118",
+      "internalNumber": "",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2023-05-01",
+      "status": "Por Revisar",
+      "observations": "SIN NUMERO INTERNO",
+      "location": "SIN UBICACION"
+    },
+    {
+      "id": "cil-63",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL 1959982",
+      "internalNumber": "BS11",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2023-04-01",
+      "status": "Operativo",
+      "observations": "SIN SU PRIMERA PRUEBA",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-64",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL19599732",
+      "internalNumber": "BS19",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2023-04-01",
+      "status": "Operativo",
+      "observations": "SIN SU PRIMERA PRUEBA",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-65",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL 1959735",
+      "internalNumber": "BS15",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2023-04-01",
+      "status": "Operativo",
+      "observations": "SIN SU PRIMERA PRUEBA",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-66",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "AGD104195",
+      "internalNumber": "",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "2022-09-01",
+      "status": "Por Revisar",
+      "observations": "SIN SU PRIMERA PRUEBA",
+      "location": "SECCION ERA"
+    },
+    {
+      "id": "cil-67",
+      "type": "Cilindro",
+      "model": "Scott X3 Pro",
+      "serialNumber": "IL 1960666",
+      "internalNumber": "BS08",
+      "lastInspection": "2026-12-12",
+      "hydrostaticTest": "",
+      "status": "Por Revisar",
+      "observations": "",
+      "location": "SIN UBICACION"
+    },
+    {
+      "id": "arn-2",
+      "type": "Arnés",
+      "model": "MSA G1",
+      "serialNumber": "4120877",
+      "internalNumber": "AMG-3",
+      "lastInspection": "2026-12-12",
+      "status": "Operativo",
+      "observations": "(Cambio de baterias 02/07)",
+      "location": "B-7 CABINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-3",
+      "type": "Arnés",
+      "model": "MSA G1",
+      "serialNumber": "3222233",
+      "internalNumber": "",
+      "lastInspection": "2026-12-12",
+      "status": "Operativo",
+      "observations": "(Cambio de baterias 02/07)",
+      "location": "B-7 CABINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-4",
+      "type": "Arnés",
+      "model": "MSA G1",
+      "serialNumber": "2519120",
+      "internalNumber": "",
+      "lastInspection": "2026-07-02",
+      "status": "Operativo",
+      "observations": "(Cambio de baterias 02/07)",
+      "location": "B-7 CABINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-5",
+      "type": "Arnés",
+      "model": "MSA G1",
+      "serialNumber": "3222345",
+      "internalNumber": "",
+      "lastInspection": "2026-07-29",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CABINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-6",
+      "type": "Arnés",
+      "model": "MSA G1",
+      "serialNumber": "3322506",
+      "internalNumber": "",
+      "lastInspection": "2026-12-12",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CABINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-7",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 347635 TS",
+      "internalNumber": "AM-16",
+      "lastInspection": "2026-10-26",
+      "status": "No Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "No Operativo",
+        "bateria": "No Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-8",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 347646 TS",
+      "internalNumber": "AM-07",
+      "lastInspection": "2026-10-26",
+      "status": "No Operativo",
+      "observations": "Falta batería, sin número interno",
+      "location": "B-7 CABINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "No Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-9",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAG 008048 FS",
+      "internalNumber": "AM-29",
+      "lastInspection": "2026-10-26",
+      "status": "No Operativo",
+      "observations": "falta bateria",
+      "location": "B-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "No Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-10",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 304998 FS",
+      "internalNumber": "AM-06",
+      "lastInspection": "2026-10-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-11",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 343182 FS",
+      "internalNumber": "AM-32",
+      "lastInspection": "2026-12-12",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-12",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 348725 FS",
+      "internalNumber": "AM-22",
+      "lastInspection": "2026-10-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-13",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 348741 FS",
+      "internalNumber": "AM-02",
+      "lastInspection": "2026-10-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-14",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 348742 FS",
+      "internalNumber": "AM-18",
+      "lastInspection": "2026-10-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-15",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 270995 FS",
+      "internalNumber": "AM-10",
+      "lastInspection": "2026-10-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-16",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAG 018141 FS",
+      "internalNumber": "AM-28",
+      "lastInspection": "2026-07-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-17",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 269832 TS",
+      "internalNumber": "AM-09",
+      "lastInspection": "2026-07-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-18",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAE020360 KS",
+      "internalNumber": "AM-30",
+      "lastInspection": "2026-12-12",
+      "status": "Operativo",
+      "observations": "~10% Bateria",
+      "location": "B-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-19",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF269933 TS",
+      "internalNumber": "AM-12",
+      "lastInspection": "2026-10-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "B-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-20",
+      "type": "Arnés",
+      "model": "Scott X3 Pro",
+      "serialNumber": "40148061",
+      "internalNumber": "",
+      "lastInspection": "2026-07-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "RX-7 CABINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-21",
+      "type": "Arnés",
+      "model": "Scott X3 Pro",
+      "serialNumber": "40154535",
+      "internalNumber": "",
+      "lastInspection": "2026-07-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "RX-7 CABINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-22",
+      "type": "Arnés",
+      "model": "Scott X3 Pro",
+      "serialNumber": "40175280",
+      "internalNumber": "",
+      "lastInspection": "2026-07-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "RX-7 CABINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-23",
+      "type": "Arnés",
+      "model": "Scott X3 Pro",
+      "serialNumber": "40151599",
+      "internalNumber": "",
+      "lastInspection": "2026-07-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "RX-7 CABINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "No Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-24",
+      "type": "Arnés",
+      "model": "Scott X3 Pro",
+      "serialNumber": "40148744",
+      "internalNumber": "AS-07",
+      "lastInspection": "2026-07-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "RX-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "No Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-25",
+      "type": "Arnés",
+      "model": "Scott X3 Pro",
+      "serialNumber": "40153503",
+      "internalNumber": "AS-02",
+      "lastInspection": "2026-07-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "RX-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-26",
+      "type": "Arnés",
+      "model": "Scott X3 Pro",
+      "serialNumber": "4010591314",
+      "internalNumber": "AS-09",
+      "lastInspection": "2026-07-26",
+      "status": "Operativo",
+      "observations": "Tripulado, sin bateria",
+      "location": "RX-7 CORTINA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-27",
+      "type": "Arnés",
+      "model": "MSA G1",
+      "serialNumber": "1116101",
+      "internalNumber": "AM-33",
+      "lastInspection": "2026-07-02",
+      "status": "No Operativo",
+      "observations": "sin bateria",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "No Operativo",
+        "arnes": "Operativo",
+        "bateria": "No Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-28",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 348744 FS",
+      "internalNumber": "AM-27",
+      "lastInspection": "2026-10-27",
+      "status": "No Operativo",
+      "observations": "",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "No Operativo"
+      }
+    },
+    {
+      "id": "arn-29",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAG 008060 FS",
+      "internalNumber": "AM-03",
+      "lastInspection": "2026-10-26",
+      "status": "No Operativo",
+      "observations": "",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "No Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-30",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 343165 FS",
+      "internalNumber": "AM-04",
+      "lastInspection": "2026-10-26",
+      "status": "No Operativo",
+      "observations": "Manguera Aire Expuesta",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-31",
+      "type": "Arnés",
+      "model": "MSA G1",
+      "serialNumber": "4220979",
+      "internalNumber": "",
+      "lastInspection": "2026-07-25",
+      "status": "Operativo",
+      "observations": "(Cambio de baterias 02/07)",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-32",
+      "type": "Arnés",
+      "model": "Scott X3 Pro",
+      "serialNumber": "40154287",
+      "internalNumber": "AS-06",
+      "lastInspection": "2026-07-25",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-33",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 348670 TS",
+      "internalNumber": "AM-21",
+      "lastInspection": "2026-07-29",
+      "status": "No Operativo",
+      "observations": "Quick fill lleno de basura y sin tapa",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "No Operativo",
+        "arnes": "Operativo",
+        "bateria": "No Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-34",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 343164 FS",
+      "internalNumber": "AM-25",
+      "lastInspection": "2026-10-26",
+      "status": "No Operativo",
+      "observations": "Sistema electrico malo",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "No Operativo",
+        "arnes": "Operativo",
+        "bateria": "No Operativo",
+        "otraFalla": "No Operativo"
+      }
+    },
+    {
+      "id": "arn-35",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "AM - 08",
+      "internalNumber": "AM-08",
+      "lastInspection": "2026-07-29",
+      "status": "No Operativo",
+      "observations": "Sin circuito",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "No Operativo",
+        "pulmon": "No Operativo",
+        "arnes": "No Operativo",
+        "bateria": "No Operativo",
+        "otraFalla": "No Operativo"
+      }
+    },
+    {
+      "id": "arn-36",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 348745 FS",
+      "internalNumber": "AM-17",
+      "lastInspection": "2026-07-29",
+      "status": "No Operativo",
+      "observations": "Fuga por quickfill",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "No Operativo",
+        "bateria": "No Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-37",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAG 023515 FS",
+      "internalNumber": "AM-24",
+      "lastInspection": "2026-07-29",
+      "status": "No Operativo",
+      "observations": "fallo conexión arnes botella (No es Oring)",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "No Operativo",
+        "bateria": "No Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-38",
+      "type": "Arnés",
+      "model": "MSA G1",
+      "serialNumber": "3322601",
+      "internalNumber": "",
+      "lastInspection": "2026-07-29",
+      "status": "No Operativo",
+      "observations": "sin bateria",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "No Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-39",
+      "type": "Arnés",
+      "model": "Scott X3 Pro",
+      "serialNumber": "40151416",
+      "internalNumber": "AS-05",
+      "lastInspection": "2026-07-29",
+      "status": "No Operativo",
+      "observations": "conexión arnes botella falla y despiche malo",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "No Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-40",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 348755 FS",
+      "internalNumber": "AM-13",
+      "lastInspection": "2026-10-27",
+      "status": "No Operativo",
+      "observations": "",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "No Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-41",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAG 023536 FS",
+      "internalNumber": "AM-0x",
+      "lastInspection": "2026-07-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-42",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF 348754 FS",
+      "internalNumber": "AM-23",
+      "lastInspection": "2026-10-26",
+      "status": "Operativo",
+      "observations": "",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-43",
+      "type": "Arnés",
+      "model": "MSA Firehawk M7",
+      "serialNumber": "LAF304997 FS",
+      "internalNumber": "AM-15",
+      "lastInspection": "2026-10-26",
+      "status": "No Operativo",
+      "observations": "fuga quick fill",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    },
+    {
+      "id": "arn-44",
+      "type": "Arnés",
+      "model": "MSA G1",
+      "serialNumber": "3222049",
+      "internalNumber": "",
+      "lastInspection": "2026-10-27",
+      "status": "No Operativo",
+      "observations": "fuga quick fill",
+      "location": "SECCION ERA",
+      "components": {
+        "sello": "Operativo",
+        "pulmon": "Operativo",
+        "arnes": "Operativo",
+        "bateria": "Operativo",
+        "otraFalla": "Operativo"
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "id": "chk-1",
+      "area": "Aseo y orden",
+      "task": "Limpieza general de la sala",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-2",
+      "area": "Aseo y orden",
+      "task": "Eliminación de residuos",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-3",
+      "area": "Aseo y orden",
+      "task": "Orden de equipos y accesorios",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-4",
+      "area": "Bitácora",
+      "task": "Actualización de bitácora de uso",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-5",
+      "area": "Bitácora",
+      "task": "Registro de equipos utilizados",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-6",
+      "area": "Bitácora",
+      "task": "Reporte de fallas o anomalías",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-7",
+      "area": "Revisión de equipos",
+      "task": "Inspección visual de ERA completos",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-8",
+      "area": "Revisión de equipos",
+      "task": "Revisión de máscaras",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-9",
+      "area": "Revisión de equipos",
+      "task": "Revisión de arneses y correas",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-10",
+      "area": "Revisión de equipos",
+      "task": "Verificación de manómetros",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-11",
+      "area": "Revisión de equipos",
+      "task": "Chequeo de fugas",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-12",
+      "area": "Botellas de aire",
+      "task": "Identificación de botellas vacías",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-13",
+      "area": "Botellas de aire",
+      "task": "Llenado de botellas vacías",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-14",
+      "area": "Botellas de aire",
+      "task": "Verificación de presión final",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-15",
+      "area": "Control de inventario",
+      "task": "Revisión de repuestos",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    },
+    {
+      "id": "chk-16",
+      "area": "Control de inventario",
+      "task": "Detección de faltantes",
+      "completed": false,
+      "observations": "",
+      "lastCompletedAt": null,
+      "completedBy": null
+    }
+  ],
+  "history": [
+    {
+      "id": "hist-seed-6",
+      "timestamp": "2026-12-15T12:00:00.000Z",
+      "action": "Escaner",
+      "equipmentId": null,
+      "equipmentType": "Cilindro",
+      "serialNumber": "AGD70631",
+      "internalNumber": "MSA G1 (BMG10)",
+      "newStatus": "Operativo",
+      "newLocation": "SECCION ERA",
+      "observations": "",
+      "performedBy": "Importado de Excel",
+      "synced": true
+    },
+    {
+      "id": "hist-seed-7",
+      "timestamp": "2026-12-15T12:00:00.000Z",
+      "action": "Escaner",
+      "equipmentId": null,
+      "equipmentType": "Cilindro",
+      "serialNumber": "AGD70712",
+      "internalNumber": "MSA G1 (BMG05)",
+      "newStatus": "Operativo",
+      "newLocation": "SECCION ERA",
+      "observations": "",
+      "performedBy": "Importado de Excel",
+      "synced": true
+    },
+    {
+      "id": "hist-seed-8",
+      "timestamp": "2026-12-15T12:00:00.000Z",
+      "action": "Escaner",
+      "equipmentId": null,
+      "equipmentType": "Cilindro",
+      "serialNumber": "IL1959454",
+      "internalNumber": "Scott X3 Pro (BS16)",
+      "newStatus": "Operativo",
+      "newLocation": "SECCION ERA",
+      "observations": "",
+      "performedBy": "Importado de Excel",
+      "synced": true
+    }
+  ]
+}
