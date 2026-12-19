@@ -27,6 +27,7 @@ const AppShell: React.FC = () => {
     loaded,
     isOnline,
     syncing,
+    isAdmin,
     updateEquipment,
     createEquipment,
     deleteEquipment,
@@ -225,6 +226,8 @@ const AppShell: React.FC = () => {
             }
           }}
           onDelete={(id) => deleteEquipment(id)}
+          canEditPermanentFields={isAdmin}
+          canDelete={isAdmin}
         />
       )}
     </div>

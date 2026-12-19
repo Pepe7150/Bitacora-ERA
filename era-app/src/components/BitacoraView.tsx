@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Upload,
   User,
+  ShieldCheck,
 } from 'lucide-react';
 import { useEra } from '../context/EraContext';
 import {
@@ -25,6 +26,9 @@ export const BitacoraView: React.FC = () => {
     isOnline,
     syncing,
     syncError,
+    isAdmin,
+    requestAdminSignIn,
+    signOutAdmin,
     updateUserProfile,
     updateCloudConfig,
     triggerSync,
@@ -41,6 +45,8 @@ export const BitacoraView: React.FC = () => {
   const [sbEnabled, setSbEnabled] = useState(state.cloudConfig.enabled);
   const [showKey, setShowKey] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [adminLinkSent, setAdminLinkSent] = useState(false);
+  const [adminAuthError, setAdminAuthError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const notify = (msg: string) => {
@@ -296,6 +302,39 @@ export const BitacoraView: React.FC = () => {
 
       {tab === 'settings' && (
         <div className="space-y-4">
+          <section className="space-y-3 rounded-2xl border border-amber-900/50 bg-amber-950/20 p-4">
+            <div className="flex items-center gap-2 text-sm font-bold text-white">
+              <ShieldCheck className="h-4 w-4 text-amber-300" />
+              Cuenta administradora
+            </div>
+            <p className="text-xs text-slate-300">
+              Solo esta cuenta puede cambiar cualquier dato de equipos existentes y eliminarlos del inventario.
+            </p>
+            <p className="text-xs text-slate-400">jose.ignacio.arriagada1@gmail.com</p>
+            {isAdmin ? (
+              <button type="button" onClick={() => void signOutAdmin()} className="rounded-xl bg-slate-800 px-4 py-2 text-xs font-bold text-white">
+                Cerrar sesión de administrador
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={async () => {
+                  setAdminAuthError(null);
+                  const result = await requestAdminSignIn();
+                  if (result.error) setAdminAuthError(result.error);
+                  else setAdminLinkSent(true);
+                }}
+                disabled={!state.cloudConfig.enabled}
+                className="rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Enviar enlace de acceso al correo
+              </button>
+            )}
+            {adminLinkSent && !isAdmin && <p className="text-xs text-emerald-300">Revisa tu correo y abre el enlace desde este dispositivo.</p>}
+            {adminAuthError && <p className="text-xs text-red-300">{adminAuthError}</p>}
+            {!state.cloudConfig.enabled && <p className="text-[11px] text-amber-200">Primero activa la sincronización de Supabase para iniciar sesión.</p>}
+          </section>
+
           {/* Perfil Voluntario */}
           <form
             onSubmit={handleSaveProfile}

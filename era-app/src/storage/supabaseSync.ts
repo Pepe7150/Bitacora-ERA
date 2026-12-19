@@ -1,21 +1,12 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { getSupabaseClient } from './adminAuth';
 import type {
   AppState,
   ChecklistSession,
   ChecklistTask,
-  CloudConfig,
   EquipmentItem,
   HistoryEntry,
   SyncOutboxItem,
 } from '../types';
-import { normalizeSupabaseUrl } from '../utils/eraHelpers';
-
-function createSupabase(config: CloudConfig): SupabaseClient {
-  return createClient(
-    normalizeSupabaseUrl(config.supabaseUrl),
-    config.supabaseAnonKey.trim(),
-  );
-}
 
 function toDbEquipment(item: EquipmentItem) {
   return {
@@ -152,7 +143,7 @@ export async function syncWithSupabase(state: AppState): Promise<{
     throw new Error('Configura la URL y Anon Key de Supabase primero.');
   }
 
-  const supabase = createSupabase(cloudConfig);
+  const supabase = getSupabaseClient(cloudConfig);
   let pushed = 0;
 
   // 1. Procesar outbox en orden FIFO

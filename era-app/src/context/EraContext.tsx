@@ -7,6 +7,12 @@ import {
   saveAppState,
 } from '../storage/localDb';
 import { syncWithSupabase } from '../storage/supabaseSync';
+import {
+  readAdminSession,
+  requestAdminSignIn,
+  signOutAdmin,
+  watchAdminSession,
+} from '../storage/adminAuth';
 import type {
   AppState,
   ChecklistSession,
@@ -25,6 +31,9 @@ interface EraContextValue {
   isOnline: boolean;
   syncing: boolean;
   syncError: string | null;
+  isAdmin: boolean;
+  requestAdminSignIn: () => Promise<{ error?: string }>;
+  signOutAdmin: () => Promise<void>;
   updateEquipment: (
     item: EquipmentItem,
     action?: HistoryEntry['action'],
@@ -81,6 +90,30 @@ export const EraProvider: React.FC<{ children: React.ReactNode }> = ({
   );
   const [syncing, setSyncing] = useState(false);
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    if (!loaded || !state.cloudConfig.enabled || !state.cloudConfig.supabaseUrl || !state.cloudConfig.supabaseAnonKey) {
+      setIsAdmin(false);
+      return;
+    }
+    let active = true;
+    const config = state.cloudConfig;
+    void readAdminSession(config).then((value) => { if (active) setIsAdmin(value); });
+    const stop = watchAdminSession(config, (value) => { if (active) setIsAdmin(value); });
+    return () => { active = false; stop(); };
+  }, [loaded, state.cloudConfig.enabled, state.cloudConfig.supabaseUrl, state.cloudConfig.supabaseAnonKey]);
+
+  const requestAdminSignInAction = useCallback(async () => {
+    if (!state.cloudConfig.enabled) return { error: 'Activa y configura Supabase primero.' };
+    const { error } = await requestAdminSignIn(state.cloudConfig);
+    return error ? { error: error.message } : {};
+  }, [state.cloudConfig]);
+
+  const signOutAdminAction = useCallback(async () => {
+    if (state.cloudConfig.enabled) await signOutAdmin(state.cloudConfig);
+    setIsAdmin(false);
+  }, [state.cloudConfig]);
 
   useEffect(() => {
     let active = true;
@@ -279,6 +312,7 @@ export const EraProvider: React.FC<{ children: React.ReactNode }> = ({
   );
 
   const deleteEquipment = useCallback((id: string) => {
+    if (!isAdmin) return;
     setState((prev) => {
       const target = prev.equipment.find((e) => e.id === id);
       const nextOutbox =
@@ -291,7 +325,7 @@ export const EraProvider: React.FC<{ children: React.ReactNode }> = ({
         outbox: nextOutbox,
       };
     });
-  }, []);
+  }, [isAdmin]);
 
   const toggleChecklistTask = useCallback(
     (taskId: string, completed?: boolean, observations?: string) => {
@@ -444,6 +478,9 @@ export const EraProvider: React.FC<{ children: React.ReactNode }> = ({
         isOnline,
         syncing,
         syncError,
+        isAdmin,
+        requestAdminSignIn: requestAdminSignInAction,
+        signOutAdmin: signOutAdminAction,
         updateEquipment,
         createEquipment,
         deleteEquipment,

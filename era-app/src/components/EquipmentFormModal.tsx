@@ -36,6 +36,8 @@ interface EquipmentFormModalProps {
     data: EquipmentItem | Omit<EquipmentItem, 'id' | 'updatedAt' | 'updatedBy'>,
   ) => void;
   onDelete?: (id: string) => void;
+  canEditPermanentFields?: boolean;
+  canDelete?: boolean;
 }
 
 export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
@@ -44,6 +46,8 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
   onClose,
   onSave,
   onDelete,
+  canEditPermanentFields = false,
+  canDelete = false,
 }) => {
   const isNew = item === null;
 
@@ -157,13 +161,13 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
                 <button
                   key={t}
                   type="button"
-                  disabled={!isNew}
+                  disabled={!isNew && !canEditPermanentFields}
                   onClick={() => setType(t)}
                   className={`rounded-xl px-4 py-2.5 text-sm font-bold transition ${
                     type === t
                       ? 'bg-red-600 text-white shadow-sm'
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                  } ${!isNew ? 'cursor-not-allowed opacity-75' : ''}`}
+                  } ${!isNew && !canEditPermanentFields ? 'cursor-not-allowed opacity-75' : ''}`}
                 >
                   {t}
                 </button>
@@ -181,12 +185,13 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
                 <button
                   key={m}
                   type="button"
+                  disabled={!isNew && !canEditPermanentFields}
                   onClick={() => setModel(m)}
                   className={`rounded-xl px-2.5 py-2 text-xs font-semibold transition ${
                     model === m
                       ? 'bg-slate-100 text-slate-950'
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                  }`}
+                  } ${!isNew && !canEditPermanentFields ? 'cursor-not-allowed opacity-60' : ''}`}
                 >
                   {m}
                 </button>
@@ -204,8 +209,9 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
                 type="text"
                 value={serialNumber}
                 onChange={(e) => setSerialNumber(e.target.value)}
+                disabled={!isNew && !canEditPermanentFields}
                 placeholder="Ej: ACT23549"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:border-red-500 focus:outline-hidden"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:border-red-500 focus:outline-hidden disabled:cursor-not-allowed disabled:opacity-60"
               />
             </div>
             <div>
@@ -221,6 +227,11 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
               />
             </div>
           </div>
+          {!isNew && !canEditPermanentFields && (
+            <p className="-mt-2 text-[11px] text-amber-300">
+              El tipo, modelo y número de serie solo los puede corregir la cuenta administradora.
+            </p>
+          )}
 
           {/* Estado General */}
           <div>
@@ -447,7 +458,7 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
           )}
 
           {/* Eliminar si ya existe */}
-          {!isNew && onDelete && (
+          {!isNew && canDelete && onDelete && (
             <div className="pt-1">
               {!confirmDelete ? (
                 <button
