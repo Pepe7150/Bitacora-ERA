@@ -119,16 +119,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="space-y-5 pb-6">
       {/* Banner Acción Rápida */}
-      <div className="rounded-2xl bg-gradient-to-br from-red-700 via-red-800 to-slate-900 p-4 shadow-lg ring-1 ring-red-500/30">
+      <div className="rounded-2xl bg-gradient-to-br from-[#083148] via-[#124c61] to-[#083148] p-4 shadow-lg ring-1 ring-[#f08312]/30">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-black/25 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-red-100">
+            <span className="inline-flex items-center gap-1 rounded-full bg-black/25 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#f08312]">
               <Flame className="h-3 w-3" /> Sección ERA Operativa
             </span>
             <h2 className="mt-2 text-2xl font-extrabold text-white">
               {stats.pctTotal}% Operatividad
             </h2>
-            <p className="text-xs text-red-100/90">
+            <p className="text-xs text-slate-100/90">
               {stats.totalOp} de {stats.total} equipos listos para servicio •
               Checklist {stats.checklistDone}/{stats.checklistTotal}
             </p>
@@ -136,7 +136,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={onOpenScanner}
-            className="flex shrink-0 flex-col items-center justify-center gap-1 rounded-2xl bg-white px-4 py-3 text-xs font-extrabold text-red-700 shadow-md transition active:scale-95"
+            className="flex shrink-0 flex-col items-center justify-center gap-1 rounded-2xl bg-[#f08312] px-4 py-3 text-xs font-extrabold text-[#083148] shadow-md transition active:scale-95"
           >
             <QrCode className="h-6 w-6" />
             Escanear
@@ -145,7 +145,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
         <div className="mt-4 grid grid-cols-2 gap-2.5">
           <div className="rounded-xl bg-black/25 p-3 backdrop-blur-xs">
-            <div className="text-[11px] font-semibold uppercase text-red-100/80">
+            <div className="text-[11px] font-semibold uppercase text-slate-200/80">
               Cilindros
             </div>
             <div className="mt-0.5 flex items-baseline justify-between">
@@ -158,7 +158,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
           </div>
           <div className="rounded-xl bg-black/25 p-3 backdrop-blur-xs">
-            <div className="text-[11px] font-semibold uppercase text-red-100/80">
+            <div className="text-[11px] font-semibold uppercase text-slate-200/80">
               Arneses
             </div>
             <div className="mt-0.5 flex items-baseline justify-between">

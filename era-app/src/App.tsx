@@ -3,7 +3,6 @@ import {
   ClipboardCheck,
   Cloud,
   CloudOff,
-  Flame,
   LayoutDashboard,
   Package,
   QrCode,
@@ -44,7 +43,7 @@ const AppShell: React.FC = () => {
 
   if (!loaded) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 text-slate-300">
+      <div className="flex min-h-screen items-center justify-center bg-[#083148] text-slate-300">
         Cargando inventario ERA...
       </div>
     );
@@ -63,13 +62,13 @@ const AppShell: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-2xl flex-col bg-slate-950">
+    <div className="mx-auto flex min-h-screen max-w-2xl flex-col bg-[#083148]">
       {/* Top App Bar */}
-      <header className="no-print sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 px-4 py-3 backdrop-blur-md">
+      <header className="no-print sticky top-0 z-30 border-b border-[#f08312]/35 bg-[#083148]/95 px-4 py-3 backdrop-blur-md">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-600 text-white shadow-md shadow-red-600/30">
-              <Flame className="h-5 w-5" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#083148] ring-1 ring-white/15">
+              <img src="/company-isotipo-blue.png" alt="" className="h-8 w-8 object-contain" />
             </div>
             <div>
               <h1 className="text-sm font-extrabold tracking-tight text-white">
@@ -151,7 +150,7 @@ const AppShell: React.FC = () => {
       </main>
 
       {/* Bottom Navigation Bar */}
-      <nav className="no-print fixed right-0 bottom-0 left-0 z-40 mx-auto max-w-2xl border-t border-slate-800 bg-slate-950/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md">
+      <nav className="no-print fixed right-0 bottom-0 left-0 z-40 mx-auto max-w-2xl border-t border-[#f08312]/35 bg-[#083148]/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md">
         <div className="grid grid-cols-5 gap-1">
           {[
             {
@@ -197,8 +196,8 @@ const AppShell: React.FC = () => {
                 className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold transition ${
                   nav.highlight
                     ? active
-                      ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
-                      : 'bg-red-600/15 text-red-400'
+                      ? 'bg-[#f08312] text-[#083148] shadow-md shadow-[#f08312]/25'
+                      : 'bg-[#f08312]/15 text-[#f08312]'
                     : active
                       ? 'text-white'
                       : 'text-slate-500 hover:text-slate-300'

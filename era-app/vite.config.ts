@@ -11,12 +11,13 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon-192.svg', 'icon-512.svg'],
       manifest: {
-        name: 'Bitácora Sección ERA — Bomberos',
+        name: 'Bitácora Sección ERA | Séptima Compañía de Bomberos de Concepción',
         short_name: 'Bitácora ERA',
         description:
           'Inventario, escáner de códigos de barras, checklist operativo y bitácora offline para equipos ERA.',
-        theme_color: '#b91c1c',
-        background_color: '#0f172a',
+        theme_color: '#083148',
+        background_color: '#083148',
+        lang: 'es',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',

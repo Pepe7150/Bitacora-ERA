@@ -1,0 +1,111 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitácora ERA · Guía de instalación</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+:root { --navy:#083148; --navy2:#124c61; --orange:#f08312; --red:#ce1417; --cream:#fff7e8; --ink:#183747; --muted:#607784; --line:#d6e0e3; }
+html,body { margin:0; padding:0; font-family: "Segoe UI", Arial, sans-serif; color:var(--ink); background:#e9eef0; }
+.page { width:210mm; height:297mm; margin:0 auto 8mm; padding:13mm 15mm 12mm; background:white; position:relative; overflow:hidden; page-break-after:always; }
+.page:last-child { page-break-after:auto; }
+.brandbar { height:3mm; position:absolute; top:0; left:0; right:0; background:linear-gradient(90deg,var(--orange) 0 16%,var(--red) 16% 19%,var(--navy) 19%); }
+.masthead { background:var(--navy); color:white; margin:-13mm -15mm 8mm; padding:8mm 15mm 7mm; display:flex; align-items:center; gap:9mm; }
+.masthead img { display:block; width:63mm; height:31mm; object-fit:contain; object-position:left center; }
+.masthead .rule { width:1px; height:23mm; background:#ffffff45; }
+.kicker { text-transform:uppercase; letter-spacing:.15em; font-size:8pt; font-weight:700; color:#ffbd66; margin:0 0 2mm; }
+h1 { margin:0; color:white; font-size:22pt; line-height:1.08; letter-spacing:-.02em; }
+.subhead { margin:2mm 0 0; color:#d9e6eb; font-size:9.2pt; }
+.intro { padding:4mm 5mm; border-left:3px solid var(--orange); border-radius:0 3mm 3mm 0; background:var(--cream); margin:0 0 6mm; font-size:9pt; line-height:1.45; }
+.intro strong { color:var(--navy); }
+.section-title { display:flex; align-items:center; gap:2.5mm; margin:0 0 3mm; font-size:12pt; color:var(--navy); }
+.section-title:before { content:""; display:block; width:2.5mm; height:6mm; border-radius:2mm; background:var(--orange); }
+.platforms { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
+.platform { border:1px solid var(--line); border-radius:3mm; padding:4.5mm; }
+.platform-head { display:flex; align-items:center; justify-content:space-between; padding-bottom:3mm; margin-bottom:3mm; border-bottom:1px solid var(--line); }
+.platform h3 { margin:0; color:var(--navy); font-size:13pt; }
+.platform-head span { font-size:8pt; font-weight:700; color:var(--muted); }
+.step { display:grid; grid-template-columns:7mm 1fr; gap:2.5mm; margin:0 0 3.4mm; font-size:8.5pt; line-height:1.38; }
+.num { width:6mm; height:6mm; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; background:var(--navy2); font-size:8pt; font-weight:800; }
+.step strong { color:var(--navy); }
+.tip { margin-top:3mm; border-radius:2.5mm; background:#edf5f7; padding:3mm; color:#365768; font-size:8pt; line-height:1.4; }
+.tip b { color:var(--navy); }
+.pill { display:inline-block; padding:.5mm 1.6mm; border-radius:2mm; background:#fff0d9; color:#8c4a00; font-weight:700; white-space:nowrap; }
+.footer { position:absolute; left:15mm; right:15mm; bottom:6mm; padding-top:2mm; border-top:1px solid var(--line); display:flex; justify-content:space-between; color:var(--muted); font-size:7pt; }
+.callout { display:grid; grid-template-columns:8mm 1fr; gap:3mm; align-items:start; padding:4mm; border:1px solid #f1d39f; background:#fff9ee; border-radius:3mm; font-size:8.5pt; line-height:1.4; margin:0 0 6mm; }
+.callout .mark { width:7mm; height:7mm; display:grid; place-items:center; border-radius:50%; background:var(--orange); color:#fff; font-weight:900; }
+.config-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin-bottom:5mm; }
+.config-card { border:1px solid var(--line); border-radius:3mm; padding:3.5mm; min-height:36mm; }
+.config-card h3 { margin:0 0 2mm; color:var(--navy); font-size:9pt; }
+.config-card p { margin:0; font-size:8pt; line-height:1.4; color:#435e6c; }
+.config-card .num { margin-bottom:2mm; }
+.offline { background:var(--navy); color:white; border-radius:3mm; padding:4mm 5mm; margin:0 0 5mm; }
+.offline h2 { margin:0 0 2.5mm; color:white; font-size:12pt; }
+.offline ul { margin:0; padding-left:5mm; display:grid; grid-template-columns:1fr 1fr; column-gap:8mm; row-gap:2mm; }
+.offline li { font-size:8pt; line-height:1.4; color:#e5eff2; }
+.offline b { color:#ffc36c; }
+.table-title { margin:0 0 2.5mm; font-size:11pt; color:var(--navy); }
+table { width:100%; border-collapse:collapse; font-size:7.7pt; line-height:1.34; }
+th { text-align:left; color:white; background:var(--navy2); padding:2.4mm 2.8mm; }
+td { vertical-align:top; padding:2.2mm 2.8mm; border-bottom:1px solid var(--line); }
+td:first-child { width:36%; font-weight:700; color:var(--navy); }
+.small { margin:3mm 0 0; color:var(--muted); font-size:7.5pt; line-height:1.4; }
+@media screen { .page { box-shadow:0 3mm 12mm #122b381f; } }
+@media print { body { background:white; } .page { margin:0; box-shadow:none; } }
+</style></head>
+<body>
+<section class="page">
+<div class="brandbar"></div>
+<header class="masthead"><img src="era-app/public/company-imagotype-blue.png" alt="Séptima Compañía de Bomberos de Concepción"><div class="rule"></div><div><p class="kicker">Sección ERA · Guía móvil</p><h1>Instala Bitácora ERA</h1><p class="subhead">Acceso rápido desde la pantalla de inicio · Android, iPhone y iPad</p></div></header>
+<div class="intro"><strong>Antes de empezar:</strong> Bitácora ERA se instala desde el navegador web; no se descarga desde Play Store ni App Store. Abre el enlace oficial que te entregue el encargado de la Sección ERA. Para usar la cámara y mostrar la opción de instalación, el enlace debe abrirse directamente en el navegador indicado abajo.</div>
+<h2 class="section-title">Instalación en el teléfono</h2>
+<div class="platforms">
+<article class="platform"><div class="platform-head"><h3>Android</h3><span>Google Chrome</span></div>
+<div class="step"><span class="num">1</span><div>Abre el enlace oficial de la app en <strong>Google Chrome</strong>. Si lo recibiste por WhatsApp, toca los tres puntos y elige <strong>Abrir en Chrome</strong>.</div></div>
+<div class="step"><span class="num">2</span><div>Toca el menú de tres puntos <strong>⋮</strong> en la esquina superior derecha.</div></div>
+<div class="step"><span class="num">3</span><div>Selecciona <span class="pill">Instalar aplicación</span> o <span class="pill">Agregar a la pantalla principal</span>.</div></div>
+<div class="step"><span class="num">4</span><div>Confirma tocando <strong>Instalar</strong>. En unos segundos aparecerá el icono de Bitácora ERA en tu pantalla de inicio.</div></div>
+<div class="step"><span class="num">5</span><div>Abre la app desde el nuevo icono. Se ejecutará a pantalla completa, como una aplicación.</div></div>
+<div class="tip"><b>Si no aparece “Instalar aplicación”</b>, confirma que abriste el enlace en Chrome y que estás conectado a internet.</div>
+</article>
+<article class="platform"><div class="platform-head"><h3>iPhone y iPad</h3><span>Safari · obligatorio</span></div>
+<div class="step"><span class="num">1</span><div>Abre el enlace directamente en <strong>Safari</strong>. Si se abrió dentro de WhatsApp o Chrome, copia el enlace y pégalo en Safari.</div></div>
+<div class="step"><span class="num">2</span><div>Toca <strong>Compartir</strong> (el cuadrado con flecha hacia arriba) en la barra inferior.</div></div>
+<div class="step"><span class="num">3</span><div>Desliza hacia abajo en el menú y selecciona <span class="pill">Agregar a inicio</span> (Add to Home Screen).</div></div>
+<div class="step"><span class="num">4</span><div>Verifica el nombre <strong>Bitácora ERA</strong> y toca <strong>Agregar</strong>, arriba a la derecha.</div></div>
+<div class="step"><span class="num">5</span><div>Cierra Safari y abre Bitácora ERA desde el icono creado en tu pantalla de inicio.</div></div>
+<div class="tip"><b>En iPhone y iPad:</b> la instalación debe completarse desde Safari. Otros navegadores pueden no mostrar “Agregar a inicio”.</div>
+</article>
+</div>
+<div class="callout" style="margin-top:6mm"><span class="mark">✓</span><div><strong>Listo.</strong> La app queda instalada en el dispositivo. Para que la cámara y el modo sin conexión funcionen correctamente, realiza la configuración inicial de la página siguiente.</div></div>
+<footer class="footer"><span>Séptima Compañía de Bomberos de Concepción · Sección ERA</span><span>Instalación móvil · 1 / 2</span></footer>
+</section>
+<section class="page">
+<div class="brandbar"></div>
+<header class="masthead"><img src="era-app/public/company-imagotype-blue.png" alt="Séptima Compañía de Bomberos de Concepción"><div class="rule"></div><div><p class="kicker">Sección ERA · Guía móvil</p><h1>Primer uso y ayuda</h1><p class="subhead">Configura tu perfil, cámara y sincronización</p></div></header>
+<div class="callout"><span class="mark">i</span><div>Realiza estos pasos una vez en cada dispositivo. La app debe abrirse al menos una vez con conexión para guardar los recursos necesarios para trabajar sin señal.</div></div>
+<h2 class="section-title">Configuración inicial · 1 minuto</h2>
+<div class="config-grid">
+<article class="config-card"><span class="num">1</span><h3>Identifícate</h3><p>Ve a <strong>Bitácora → Usuario / Nube</strong>. Escribe tu nombre, cargo y compañía; luego presiona <strong>Guardar Perfil</strong>. Los escaneos y checklists quedarán asociados a tu nombre.</p></article>
+<article class="config-card"><span class="num">2</span><h3>Activa la cámara</h3><p>Abre la pestaña <strong>Escáner</strong> y toca <strong>Activar Cámara</strong>. Cuando el teléfono pregunte, elige <strong>Permitir</strong>. Así podrás leer etiquetas Code 39 de cilindros y arneses.</p></article>
+<article class="config-card"><span class="num">3</span><h3>Verifica la nube</h3><p>Arriba a la derecha debe aparecer <strong>Nube</strong>. Si indica <strong>Local</strong>, entra en <strong>Bitácora → Usuario / Nube</strong> y configura la URL y la Publishable Key entregadas por el encargado.</p></article>
+</div>
+<section class="offline"><h2>Uso sin señal · modo offline</h2><ul>
+<li>Una vez instalada y abierta con señal, la app funciona sin conexión en carros B-7 / RX-7 y en la sala ERA.</li>
+<li>Sin internet, los escaneos y checklists quedan guardados en el dispositivo. Verás el aviso <b>Offline</b> y un contador <b>Cola (N)</b>.</li>
+<li>Al volver a Wi-Fi o datos móviles, los cambios pendientes se sincronizan automáticamente con Supabase.</li>
+<li>También puedes tocar <b>Nube / Cola</b> para iniciar una sincronización manual.</li>
+</ul></section>
+<h2 class="table-title">Solución rápida de problemas</h2>
+<table><thead><tr><th>Problema</th><th>Causa probable y solución</th></tr></thead><tbody>
+<tr><td>No aparece “Instalar aplicación” o “Agregar a inicio”</td><td>En iPhone, usa Safari (no el navegador interno de WhatsApp ni Chrome). En Android, usa Google Chrome y comprueba que la dirección web esté completa.</td></tr>
+<tr><td>La cámara no abre o muestra un error de permiso</td><td>En los ajustes del navegador o del teléfono, permite el acceso a la cámara para el sitio. Comprueba que abriste el enlace oficial. Si el código está dañado, escribe el número de serie o el número interno en el buscador manual.</td></tr>
+<tr><td>No veo los cambios de otro voluntario</td><td>Ve a <strong>Bitácora → Usuario / Nube</strong> y toca <strong>Sincronizar Ahora</strong> para descargar la actualización más reciente.</td></tr>
+<tr><td>Necesito pasar la información a Excel</td><td>Entra a <strong>Bitácora → Excel / Backup</strong> y toca <strong>Descargar Bitácora (.xlsx)</strong>. El archivo es compatible con Excel y Google Sheets.</td></tr>
+</tbody></table>
+<p class="small">Bitácora Sección ERA · Aplicación móvil instalable (PWA). Compatible con escaneo Code 39 / Code 128, trabajo offline y sincronización Supabase.</p>
+<footer class="footer"><span>Séptima Compañía de Bomberos de Concepción · Sección ERA</span><span>Primer uso y ayuda · 2 / 2</span></footer>
+</section>
+</body></html>
+
