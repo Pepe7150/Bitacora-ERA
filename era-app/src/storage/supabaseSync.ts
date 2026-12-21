@@ -7,6 +7,7 @@ import type {
   HistoryEntry,
   SyncOutboxItem,
 } from '../types';
+import { normalizeChecklistTask } from '../utils/checklistMigrations';
 
 function toDbEquipment(item: EquipmentItem) {
   return {
@@ -57,7 +58,7 @@ function toDbChecklist(task: ChecklistTask) {
 }
 
 function fromDbChecklist(row: Record<string, unknown>): ChecklistTask {
-  return {
+  return normalizeChecklistTask({
     id: String(row.id),
     area: String(row.area ?? ''),
     task: String(row.task ?? ''),
@@ -65,7 +66,7 @@ function fromDbChecklist(row: Record<string, unknown>): ChecklistTask {
     observations: String(row.observations ?? ''),
     lastCompletedAt: row.last_completed_at ? String(row.last_completed_at) : null,
     completedBy: row.completed_by ? String(row.completed_by) : null,
-  };
+  });
 }
 
 function toDbHistory(entry: HistoryEntry) {
@@ -247,13 +248,25 @@ export async function syncWithSupabase(state: AppState): Promise<{
   if (histRes.error) throw histRes.error;
   if (sessRes.error) throw sessRes.error;
 
+  const remoteChecklist = (chkRes.data ?? []).map(fromDbChecklist);
+  const migratedChecklist = remoteChecklist.filter((task, index) => {
+    const original = chkRes.data?.[index];
+    return original && (task.area !== String(original.area ?? '') || task.task !== String(original.task ?? ''));
+  });
+  if (migratedChecklist.length > 0) {
+    const { error: migrationError } = await supabase
+      .from('era_checklist_tasks')
+      .upsert(migratedChecklist.map(toDbChecklist), { onConflict: 'id' });
+    if (migrationError) throw migrationError;
+  }
+
   return {
     nextState: {
       ...state,
       equipment: remoteEq.map(fromDbEquipment),
       checklist:
         chkRes.data && chkRes.data.length > 0
-          ? chkRes.data.map(fromDbChecklist)
+          ? remoteChecklist
           : state.checklist,
       history: (histRes.data ?? []).map(fromDbHistory),
       checklistSessions: (sessRes.data ?? []).map(fromDbSession),

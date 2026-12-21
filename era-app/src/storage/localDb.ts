@@ -6,6 +6,7 @@ import type {
   EquipmentItem,
   HistoryEntry,
 } from '../types';
+import { normalizeChecklistTask } from '../utils/checklistMigrations';
 
 const DB_NAME = 'bitacora-era-db';
 const DB_VERSION = 1;
@@ -60,7 +61,9 @@ function normalizeLoadedState(raw: Partial<AppState> | null | undefined): AppSta
   if (!raw) return defaults;
   return {
     equipment: Array.isArray(raw.equipment) && raw.equipment.length > 0 ? raw.equipment : defaults.equipment,
-    checklist: Array.isArray(raw.checklist) && raw.checklist.length > 0 ? raw.checklist : defaults.checklist,
+    checklist: (Array.isArray(raw.checklist) && raw.checklist.length > 0
+      ? raw.checklist
+      : defaults.checklist).map(normalizeChecklistTask),
     checklistSessions: Array.isArray(raw.checklistSessions)
       ? (raw.checklistSessions as ChecklistSession[])
       : [],

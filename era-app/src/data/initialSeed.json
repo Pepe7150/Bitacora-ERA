@@ -1580,7 +1580,7 @@
     {
       "id": "chk-2",
       "area": "Aseo y orden",
-      "task": "Eliminación de residuos",
+      "task": "Sacar basura",
       "completed": false,
       "observations": "",
       "lastCompletedAt": null,
@@ -1687,7 +1687,7 @@
     },
     {
       "id": "chk-14",
-      "area": "Botellas de aire",
+      "area": "Revisión de equipos",
       "task": "Verificación de presión final",
       "completed": false,
       "observations": "",
