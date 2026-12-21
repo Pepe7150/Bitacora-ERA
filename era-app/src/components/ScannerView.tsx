@@ -35,6 +35,20 @@ interface ScannerViewProps {
   onCreateWithSerial: (serial: string) => void;
 }
 
+interface WebNfcReadingEvent {
+  serialNumber: string;
+  message: { records: unknown[] };
+}
+
+interface WebNfcReader {
+  scan: () => Promise<void>;
+  abort: () => Promise<void>;
+  addEventListener: (
+    type: 'reading' | 'readingerror',
+    listener: (event: WebNfcReadingEvent) => void,
+  ) => void;
+}
+
 export const ScannerView: React.FC<ScannerViewProps> = ({
   onCreateWithSerial,
 }) => {
@@ -47,6 +61,10 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [manualCode, setManualCode] = useState('');
   const [lastScannedCode, setLastScannedCode] = useState('');
+  const [nfcActive, setNfcActive] = useState(false);
+  const [nfcMessage, setNfcMessage] = useState('');
+  const [nfcReads, setNfcReads] = useState<string[]>([]);
+  const nfcReaderRef = useRef<WebNfcReader | null>(null);
 
   const [matchedItem, setMatchedItem] = useState<EquipmentItem | null>(null);
   const [notFoundCode, setNotFoundCode] = useState<string | null>(null);
@@ -74,13 +92,76 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
     setCameraActive(false);
   };
 
+  const stopNfc = async () => {
+    const reader = nfcReaderRef.current;
+    nfcReaderRef.current = null;
+    setNfcActive(false);
+    if (!reader) return;
+    try {
+      await reader.abort();
+    } catch {
+      // The scan may already have ended or lost its NFC session.
+    }
+  };
+
   useEffect(() => {
     return () => {
       if (controlsRef.current) {
         controlsRef.current.stop();
       }
+      void nfcReaderRef.current?.abort().catch(() => undefined);
     };
   }, []);
+
+  const startNfc = async () => {
+    const NDEFReaderCtor = (
+      window as Window & { NDEFReader?: new () => WebNfcReader }
+    ).NDEFReader;
+    if (!NDEFReaderCtor) {
+      setNfcMessage(
+        'Este navegador no ofrece Web NFC. Prueba con Chrome en Android y un enlace HTTPS.',
+      );
+      return;
+    }
+
+    setNfcMessage('Acerca una etiqueta al teléfono. La prueba no escribe en ella.');
+    setNfcReads([]);
+    const reader = new NDEFReaderCtor();
+    nfcReaderRef.current = reader;
+    reader.addEventListener('reading', (event) => {
+      const uid = event.serialNumber?.trim();
+      if (uid) {
+        setNfcReads((previous) =>
+          previous.includes(uid) ? previous : [uid, ...previous].slice(0, 10),
+        );
+        setNfcMessage(
+          `Lectura recibida (${event.message.records.length} registro(s) NDEF).`,
+        );
+      } else {
+        setNfcMessage(
+          'El navegador detectó una etiqueta, pero no entregó su UID.',
+        );
+      }
+    });
+    reader.addEventListener('readingerror', () => {
+      setNfcMessage(
+        'Se detectó una etiqueta, pero el navegador no pudo leer su contenido NDEF.',
+      );
+    });
+
+    try {
+      await reader.scan();
+      setNfcActive(true);
+    } catch (err) {
+      nfcReaderRef.current = null;
+      setNfcActive(false);
+      setNfcMessage(
+        err instanceof Error
+          ? `No se pudo iniciar NFC: ${err.message}`
+          : 'No se pudo iniciar NFC. Revisa permisos, HTTPS y que NFC esté activado.',
+      );
+    }
+  };
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -314,6 +395,55 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
           </div>
         )}
       </div>
+
+      {/* Prueba NFC sin modificar el inventario */}
+      <section className="rounded-2xl border border-sky-500/25 bg-sky-500/5 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="text-sm font-bold text-white">Prueba de lectura RFID / NFC</h3>
+            <p className="mt-1 text-xs text-slate-400">
+              Lectura de prueba: no vincula ni modifica equipos. Requiere un navegador compatible y HTTPS.
+            </p>
+          </div>
+          {nfcActive ? (
+            <button
+              type="button"
+              onClick={() => void stopNfc()}
+              className="rounded-xl bg-slate-800 px-4 py-2 text-xs font-bold text-slate-200"
+            >
+              Detener NFC
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => void startNfc()}
+              className="rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white hover:bg-sky-500"
+            >
+              Probar lectura NFC
+            </button>
+          )}
+        </div>
+        {nfcMessage && (
+          <p className="mt-3 rounded-xl bg-slate-950/70 px-3 py-2 text-xs text-sky-100">
+            {nfcMessage}
+          </p>
+        )}
+        {nfcReads.length > 0 && (
+          <div className="mt-3 space-y-1.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              UID leídos en esta prueba
+            </p>
+            {nfcReads.map((uid) => (
+              <code
+                key={uid}
+                className="block break-all rounded-lg bg-slate-950 px-3 py-2 text-xs text-emerald-300"
+              >
+                {uid}
+              </code>
+            ))}
+          </div>
+        )}
+      </section>
 
       {/* Entrada Manual / Pistola Bluetooth */}
       <form onSubmit={handleManualSubmit} className="flex gap-2">
