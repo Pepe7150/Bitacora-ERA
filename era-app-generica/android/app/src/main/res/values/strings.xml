@@ -1,0 +1,7 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BitÃ¡cora ERA</string>
+    <string name="title_activity_main">BitÃ¡cora ERA</string>
+    <string name="package_name">cl.bomberos.bitacoraera</string>
+    <string name="custom_url_scheme">cl.bomberos.bitacoraera</string>
+</resources>

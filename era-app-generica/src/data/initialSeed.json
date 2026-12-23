@@ -1,0 +1,154 @@
+﻿{
+    "equipment":  [
+
+                  ],
+    "checklist":  [
+                      {
+                          "id":  "chk-1",
+                          "area":  "Aseo y orden",
+                          "task":  "Limpieza general de la sala",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-2",
+                          "area":  "Aseo y orden",
+                          "task":  "Sacar basura",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-3",
+                          "area":  "Aseo y orden",
+                          "task":  "Orden de equipos y accesorios",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-4",
+                          "area":  "BitÃ¡cora",
+                          "task":  "ActualizaciÃ³n de bitÃ¡cora de uso",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-5",
+                          "area":  "BitÃ¡cora",
+                          "task":  "Registro de equipos utilizados",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-6",
+                          "area":  "BitÃ¡cora",
+                          "task":  "Reporte de fallas o anomalÃ­as",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-7",
+                          "area":  "RevisiÃ³n de equipos",
+                          "task":  "InspecciÃ³n visual de ERA completos",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-8",
+                          "area":  "RevisiÃ³n de equipos",
+                          "task":  "RevisiÃ³n de mÃ¡scaras",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-9",
+                          "area":  "RevisiÃ³n de equipos",
+                          "task":  "RevisiÃ³n de arneses y correas",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-10",
+                          "area":  "RevisiÃ³n de equipos",
+                          "task":  "VerificaciÃ³n de manÃ³metros",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-11",
+                          "area":  "RevisiÃ³n de equipos",
+                          "task":  "Chequeo de fugas",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-12",
+                          "area":  "Botellas de aire",
+                          "task":  "IdentificaciÃ³n de botellas vacÃ­as",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-13",
+                          "area":  "Botellas de aire",
+                          "task":  "Llenado de botellas vacÃ­as",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-14",
+                          "area":  "RevisiÃ³n de equipos",
+                          "task":  "VerificaciÃ³n de presiÃ³n final",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-15",
+                          "area":  "Control de inventario",
+                          "task":  "RevisiÃ³n de repuestos",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      },
+                      {
+                          "id":  "chk-16",
+                          "area":  "Control de inventario",
+                          "task":  "DetecciÃ³n de faltantes",
+                          "completed":  false,
+                          "observations":  "",
+                          "lastCompletedAt":  null,
+                          "completedBy":  null
+                      }
+                  ],
+    "history":  [
+
+                ]
+}
