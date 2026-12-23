@@ -106,3 +106,16 @@ Una vez abierta la URL con **HTTPS** (Opción 1 o 2):
      VITE_SUPABASE_ANON_KEY=sb_publishable_tu_clave
      ```
      Así cualquier bombero que instale la app desde tu enlace quedará conectado automáticamente sin tener que configurar nada.
+
+## App nativa con lectura RFID/NFC
+
+La versión web sigue disponible como PWA. Para leer los UID de las etiquetas ISO 15693 desde iPhone o Android, se puede instalar la misma interfaz React dentro de Capacitor y usar el plugin nativo `@capgo/capacitor-nfc`.
+
+- La pestaña **Escáner → Prueba de lectura RFID / NFC** muestra hasta 10 UID leídos y no modifica el inventario.
+- En una app nativa, la lectura usa Core NFC en iOS (sesión de etiquetas ISO 15693) y NFC del sistema en Android. En Safari y otros navegadores iOS, Web NFC sigue sin estar disponible.
+- El proyecto iOS requiere macOS con Xcode para completar `npx cap sync ios`, compilar y firmar. El proyecto Android se puede abrir con Android Studio; el dispositivo debe tener NFC.
+- Para generar/sincronizar los recursos web y Android: `npm run cap:sync:android`.
+- Para sincronizar/abrir iOS desde macOS: `npm run cap:ios`.
+- Para compilar Android desde Android Studio, abre la carpeta `android` y ejecuta la configuración `app`. El build de depuración está en `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+La lectura en celulares físicos debe validarse con los modelos de iPhone y Android disponibles antes de usar el UID para vincular equipos.

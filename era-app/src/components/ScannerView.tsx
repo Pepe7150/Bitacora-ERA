@@ -1,4 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { CapacitorNfc } from '@capgo/capacitor-nfc';
+import type { PluginListenerHandle } from '@capgo/capacitor-nfc';
 import { BrowserMultiFormatReader, type IScannerControls } from '@zxing/browser';
 import {
   Camera,
@@ -65,6 +68,9 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
   const [nfcMessage, setNfcMessage] = useState('');
   const [nfcReads, setNfcReads] = useState<string[]>([]);
   const nfcReaderRef = useRef<WebNfcReader | null>(null);
+  const nfcListenerRef = useRef<PluginListenerHandle | null>(null);
+  const nfcSessionEndListenerRef = useRef<PluginListenerHandle | null>(null);
+  const nativeNfcRef = useRef(false);
 
   const [matchedItem, setMatchedItem] = useState<EquipmentItem | null>(null);
   const [notFoundCode, setNotFoundCode] = useState<string | null>(null);
@@ -93,6 +99,21 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
   };
 
   const stopNfc = async () => {
+    if (nativeNfcRef.current) {
+      nativeNfcRef.current = false;
+      setNfcActive(false);
+      try {
+        await CapacitorNfc.stopScanning();
+      } catch {
+        // The native reader session may already have ended.
+      }
+      await nfcListenerRef.current?.remove();
+      nfcListenerRef.current = null;
+      await nfcSessionEndListenerRef.current?.remove();
+      nfcSessionEndListenerRef.current = null;
+      return;
+    }
+
     const reader = nfcReaderRef.current;
     nfcReaderRef.current = null;
     setNfcActive(false);
@@ -110,10 +131,81 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
         controlsRef.current.stop();
       }
       void nfcReaderRef.current?.abort().catch(() => undefined);
+      if (nativeNfcRef.current) {
+        void CapacitorNfc.stopScanning().catch(() => undefined);
+      }
+      void nfcListenerRef.current?.remove();
+      void nfcSessionEndListenerRef.current?.remove();
     };
   }, []);
 
   const startNfc = async () => {
+    setNfcMessage('Acerca una etiqueta al teléfono. La prueba no escribe en ella.');
+    setNfcReads([]);
+
+    if (Capacitor.isNativePlatform()) {
+      try {
+        const { supported } = await CapacitorNfc.isSupported();
+        if (!supported) {
+          setNfcMessage('Este dispositivo no informa un lector NFC compatible.');
+          return;
+        }
+
+        nativeNfcRef.current = true;
+        nfcListenerRef.current = await CapacitorNfc.addListener(
+          'nfcEvent',
+          (event) => {
+            const uid = event.tag?.id
+              ?.map((byte) => byte.toString(16).padStart(2, '0').toUpperCase())
+              .join(':');
+            if (!uid) {
+              setNfcMessage('Se detectó una etiqueta, pero no llegó su UID.');
+              return;
+            }
+            setNfcReads((previous) =>
+              previous.includes(uid) ? previous : [uid, ...previous].slice(0, 10),
+            );
+            setNfcMessage(
+              `Lectura nativa recibida (${event.type}${event.tag.type ? ` · ${event.tag.type}` : ''}).`,
+            );
+          },
+        );
+        nfcSessionEndListenerRef.current = await CapacitorNfc.addListener(
+          'nfcSessionEnd',
+          ({ reason }) => {
+            nativeNfcRef.current = false;
+            setNfcActive(false);
+            void nfcListenerRef.current?.remove();
+            nfcListenerRef.current = null;
+            nfcSessionEndListenerRef.current = null;
+            if (reason !== 'userCancelled') {
+              setNfcMessage('La sesión NFC terminó. Toca Probar lectura para iniciarla otra vez.');
+            }
+          },
+        );
+        await CapacitorNfc.startScanning({
+          iosSessionType: 'tag',
+          iosPollingOptions: ['iso15693'],
+          invalidateAfterFirstRead: false,
+          alertMessage: 'Acerca el tag RFID ERA al iPhone.',
+        });
+        setNfcActive(true);
+      } catch (err) {
+        nativeNfcRef.current = false;
+        await nfcListenerRef.current?.remove();
+        nfcListenerRef.current = null;
+        await nfcSessionEndListenerRef.current?.remove();
+        nfcSessionEndListenerRef.current = null;
+        setNfcActive(false);
+        setNfcMessage(
+          err instanceof Error
+            ? `No se pudo iniciar el lector nativo: ${err.message}`
+            : 'No se pudo iniciar el lector NFC nativo.',
+        );
+      }
+      return;
+    }
+
     const NDEFReaderCtor = (
       window as Window & { NDEFReader?: new () => WebNfcReader }
     ).NDEFReader;
@@ -124,8 +216,6 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
       return;
     }
 
-    setNfcMessage('Acerca una etiqueta al teléfono. La prueba no escribe en ella.');
-    setNfcReads([]);
     const reader = new NDEFReaderCtor();
     nfcReaderRef.current = reader;
     reader.addEventListener('reading', (event) => {
@@ -402,7 +492,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
           <div>
             <h3 className="text-sm font-bold text-white">Prueba de lectura RFID / NFC</h3>
             <p className="mt-1 text-xs text-slate-400">
-              Lectura de prueba: no vincula ni modifica equipos. Requiere un navegador compatible y HTTPS.
+              Lectura de prueba: no vincula ni modifica equipos. En las apps instaladas usa NFC nativo; en web depende de Web NFC.
             </p>
           </div>
           {nfcActive ? (
