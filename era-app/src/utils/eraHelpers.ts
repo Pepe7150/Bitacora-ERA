@@ -9,6 +9,11 @@ export function normalizeCode(raw: string): string {
   return raw.replace(/\*/g, '').replace(/\s+/g, '').trim().toUpperCase();
 }
 
+/** Normaliza un UID NFC eliminando separadores de presentación. */
+export function normalizeNfcUid(raw: string): string {
+  return raw.replace(/[^a-f\d]/gi, '').toUpperCase();
+}
+
 /**
  * Busca un equipo por código de barras escaneado, N° de serie o N° interno.
  */
@@ -22,9 +27,13 @@ export function findEquipmentByCode(
   return items.find((item) => {
     const serialNorm = normalizeCode(item.serialNumber);
     const internalNorm = normalizeCode(item.internalNumber);
+    const nfcMatch = (item.nfcUids ?? []).some(
+      (uid) => normalizeNfcUid(uid) === normalizeNfcUid(query),
+    );
     return (
       (serialNorm !== '' && serialNorm === norm) ||
-      (internalNorm !== '' && internalNorm === norm)
+      (internalNorm !== '' && internalNorm === norm) ||
+      (normalizeNfcUid(query) !== '' && nfcMatch)
     );
   });
 }

@@ -16,6 +16,7 @@ function toDbEquipment(item: EquipmentItem) {
     model: item.model,
     serial_number: item.serialNumber,
     internal_number: item.internalNumber,
+    nfc_uids: item.nfcUids ?? [],
     last_inspection: item.lastInspection,
     hydrostatic_test: item.hydrostaticTest ?? '',
     status: item.status,
@@ -34,6 +35,9 @@ function fromDbEquipment(row: Record<string, unknown>): EquipmentItem {
     model: String(row.model ?? ''),
     serialNumber: String(row.serial_number ?? ''),
     internalNumber: String(row.internal_number ?? ''),
+    nfcUids: Array.isArray(row.nfc_uids)
+      ? row.nfc_uids.map(String)
+      : [],
     lastInspection: String(row.last_inspection ?? ''),
     hydrostaticTest: String(row.hydrostatic_test ?? ''),
     status: (row.status as EquipmentItem['status']) ?? 'Por Revisar',

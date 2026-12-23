@@ -236,7 +236,10 @@ export const EraProvider: React.FC<{ children: React.ReactNode }> = ({
           newStatus: nextItem.status,
           previousLocation: oldItem?.location,
           newLocation: nextItem.location,
-          observations: nextItem.observations,
+          observations:
+            action === 'NFC'
+              ? `UID NFC vinculados: ${(nextItem.nfcUids ?? []).join(', ') || 'ninguno'}`
+              : nextItem.observations,
           performedBy: actor,
           synced: !prev.cloudConfig.enabled,
         };

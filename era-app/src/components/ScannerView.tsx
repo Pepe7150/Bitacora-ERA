@@ -30,6 +30,7 @@ import {
   findEquipmentByCode,
   formatShortDate,
   getHarnessFaults,
+  normalizeNfcUid,
   todayIso,
 } from '../utils/eraHelpers';
 import { StatusBadge, TypeBadge } from './StatusBadge';
@@ -67,9 +68,13 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
   const [nfcActive, setNfcActive] = useState(false);
   const [nfcMessage, setNfcMessage] = useState('');
   const [nfcReads, setNfcReads] = useState<string[]>([]);
+  const [pendingNfcUid, setPendingNfcUid] = useState<string | null>(null);
+  const [nfcLinkTargetId, setNfcLinkTargetId] = useState('');
+  const [nfcLinkSearch, setNfcLinkSearch] = useState('');
   const nfcReaderRef = useRef<WebNfcReader | null>(null);
   const nfcListenerRef = useRef<PluginListenerHandle | null>(null);
   const nfcSessionEndListenerRef = useRef<PluginListenerHandle | null>(null);
+  const nfcUidHandlerRef = useRef<(uid: string) => void>(() => undefined);
   const nativeNfcRef = useRef(false);
 
   const [matchedItem, setMatchedItem] = useState<EquipmentItem | null>(null);
@@ -89,6 +94,86 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
   const [batchTargetLocation, setBatchTargetLocation] =
     useState<string>('B-7 CORTINA');
   const [toast, setToast] = useState<string | null>(null);
+
+  const displayNfcUid = (uid: string) =>
+    normalizeNfcUid(uid).match(/.{1,2}/g)?.join(':') ?? uid;
+
+  const selectEquipment = (item: EquipmentItem) => {
+    setMatchedItem(item);
+    setNotFoundCode(null);
+    setNewStatus(item.status);
+    setNewLocation(batchMode ? batchTargetLocation : item.location);
+    setNewObs(item.observations);
+    setNewHydro(item.hydrostaticTest ?? '');
+    setNewComponents(item.components ? { ...item.components } : undefined);
+    if (navigator.vibrate) navigator.vibrate(80);
+  };
+
+  const handleNfcUid = (rawUid: string) => {
+    const uid = normalizeNfcUid(rawUid);
+    if (!uid) {
+      setNfcMessage('Se detectó una etiqueta, pero no llegó un UID válido.');
+      return;
+    }
+    setNfcReads((previous) =>
+      previous.includes(uid) ? previous : [uid, ...previous].slice(0, 10),
+    );
+    const linkedItem = findEquipmentByCode(state.equipment, uid);
+    if (linkedItem) {
+      setPendingNfcUid(null);
+      setNfcMessage(`Etiqueta vinculada: ${linkedItem.internalNumber || linkedItem.serialNumber}.`);
+      selectEquipment(linkedItem);
+      return;
+    }
+    setMatchedItem(null);
+    setNotFoundCode(null);
+    if (pendingNfcUid === uid) return;
+    setPendingNfcUid(uid);
+    setNfcLinkTargetId(matchedItem?.id ?? '');
+    setNfcLinkSearch('');
+    setNfcMessage('UID nuevo detectado. Selecciona el equipo al que pertenece para vincularlo.');
+    if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+  };
+  nfcUidHandlerRef.current = handleNfcUid;
+
+  const linkPendingNfcUid = () => {
+    if (!pendingNfcUid || !nfcLinkTargetId) return;
+    const target = state.equipment.find((item) => item.id === nfcLinkTargetId);
+    if (!target) return;
+    const alreadyLinked = state.equipment.find((item) =>
+      (item.nfcUids ?? []).some(
+        (uid) => normalizeNfcUid(uid) === pendingNfcUid,
+      ),
+    );
+    if (alreadyLinked) {
+      setNfcMessage(`Este UID ya está vinculado a ${alreadyLinked.internalNumber || alreadyLinked.serialNumber}.`);
+      setPendingNfcUid(null);
+      return;
+    }
+    const updated = {
+      ...target,
+      nfcUids: [...(target.nfcUids ?? []), pendingNfcUid],
+    };
+    updateEquipment(updated, 'NFC');
+    setPendingNfcUid(null);
+    setNfcMessage(`UID vinculado a ${target.internalNumber || target.serialNumber}.`);
+    selectEquipment(updated);
+    showToast(`Etiqueta NFC vinculada a ${target.internalNumber || target.serialNumber}`);
+  };
+
+  const unlinkNfcUid = (uid: string) => {
+    if (!matchedItem) return;
+    const updated = {
+      ...matchedItem,
+      nfcUids: (matchedItem.nfcUids ?? []).filter(
+        (existing) => normalizeNfcUid(existing) !== normalizeNfcUid(uid),
+      ),
+    };
+    updateEquipment(updated, 'NFC');
+    setMatchedItem(updated);
+    setNfcMessage(`Se quitó la etiqueta ${displayNfcUid(uid)} del equipo.`);
+    showToast('Vínculo NFC eliminado');
+  };
 
   const stopCamera = () => {
     if (controlsRef.current) {
@@ -162,12 +247,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
               setNfcMessage('Se detectó una etiqueta, pero no llegó su UID.');
               return;
             }
-            setNfcReads((previous) =>
-              previous.includes(uid) ? previous : [uid, ...previous].slice(0, 10),
-            );
-            setNfcMessage(
-              `Lectura nativa recibida (${event.type}${event.tag.type ? ` · ${event.tag.type}` : ''}).`,
-            );
+            nfcUidHandlerRef.current(uid);
           },
         );
         nfcSessionEndListenerRef.current = await CapacitorNfc.addListener(
@@ -179,7 +259,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
             nfcListenerRef.current = null;
             nfcSessionEndListenerRef.current = null;
             if (reason !== 'userCancelled') {
-              setNfcMessage('La sesión NFC terminó. Toca Probar lectura para iniciarla otra vez.');
+              setNfcMessage('La sesión NFC terminó. Toca Leer etiqueta NFC para iniciarla otra vez.');
             }
           },
         );
@@ -221,12 +301,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
     reader.addEventListener('reading', (event) => {
       const uid = event.serialNumber?.trim();
       if (uid) {
-        setNfcReads((previous) =>
-          previous.includes(uid) ? previous : [uid, ...previous].slice(0, 10),
-        );
-        setNfcMessage(
-          `Lectura recibida (${event.message.records.length} registro(s) NDEF).`,
-        );
+        nfcUidHandlerRef.current(uid);
       } else {
         setNfcMessage(
           'El navegador detectó una etiqueta, pero no entregó su UID.',
@@ -486,13 +561,13 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
         )}
       </div>
 
-      {/* Prueba NFC sin modificar el inventario */}
+      {/* Lectura y vinculo de etiquetas NFC */}
       <section className="rounded-2xl border border-sky-500/25 bg-sky-500/5 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-bold text-white">Prueba de lectura RFID / NFC</h3>
+            <h3 className="text-sm font-bold text-white">Lectura y vinculo RFID / NFC</h3>
             <p className="mt-1 text-xs text-slate-400">
-              Lectura de prueba: no vincula ni modifica equipos. En las apps instaladas usa NFC nativo; en web depende de Web NFC.
+              Lee una o varias etiquetas del equipo. Los UID quedan guardados con el numero de serie del inventario.
             </p>
           </div>
           {nfcActive ? (
@@ -509,7 +584,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
               onClick={() => void startNfc()}
               className="rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white hover:bg-sky-500"
             >
-              Probar lectura NFC
+              Leer etiqueta NFC
             </button>
           )}
         </div>
@@ -518,17 +593,58 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
             {nfcMessage}
           </p>
         )}
+        {pendingNfcUid && (
+          <div className="mt-3 space-y-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
+            <p className="text-xs font-bold text-amber-100">Etiqueta todav?a sin vincular</p>
+            <code className="block break-all font-mono text-xs text-amber-200">
+              {displayNfcUid(pendingNfcUid)}
+            </code>
+            <input
+              type="search"
+              value={nfcLinkSearch}
+              onChange={(event) => setNfcLinkSearch(event.target.value)}
+              placeholder="Filtrar por serie o numero interno"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500"
+            />
+            <select
+              value={nfcLinkTargetId}
+              onChange={(event) => setNfcLinkTargetId(event.target.value)}
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+            >
+              <option value="">Selecciona el equipo</option>
+              {state.equipment
+                .filter((item) => {
+                  const query = nfcLinkSearch.trim().toLocaleLowerCase();
+                  return !query || [item.internalNumber, item.serialNumber, item.model]
+                    .some((value) => value.toLocaleLowerCase().includes(query));
+                })
+                .map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.internalNumber || 'Sin numero interno'} - {item.serialNumber || item.model}
+                  </option>
+                ))}
+            </select>
+            <button
+              type="button"
+              disabled={!nfcLinkTargetId}
+              onClick={linkPendingNfcUid}
+              className="w-full rounded-lg bg-sky-600 px-3 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Vincular UID al equipo seleccionado
+            </button>
+          </div>
+        )}
         {nfcReads.length > 0 && (
           <div className="mt-3 space-y-1.5">
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              UID leídos en esta prueba
+              Etiquetas leidas en esta sesion
             </p>
             {nfcReads.map((uid) => (
               <code
                 key={uid}
                 className="block break-all rounded-lg bg-slate-950 px-3 py-2 text-xs text-emerald-300"
               >
-                {uid}
+                {displayNfcUid(uid)}
               </code>
             ))}
           </div>
@@ -599,6 +715,28 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
             </div>
             <StatusBadge status={matchedItem.status} />
           </div>
+
+          {(matchedItem.nfcUids ?? []).length > 0 && (
+            <div className="space-y-1.5 rounded-xl bg-slate-950/70 p-3">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                Etiquetas NFC vinculadas ({matchedItem.nfcUids?.length ?? 0})
+              </p>
+              {(matchedItem.nfcUids ?? []).map((uid) => (
+                <div key={normalizeNfcUid(uid)} className="flex items-center gap-2">
+                  <code className="min-w-0 flex-1 break-all text-xs text-sky-200">
+                    {displayNfcUid(uid)}
+                  </code>
+                  <button
+                    type="button"
+                    onClick={() => unlinkNfcUid(uid)}
+                    className="shrink-0 rounded-lg bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-300"
+                  >
+                    Quitar
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* Nuevo Estado */}
           <div>

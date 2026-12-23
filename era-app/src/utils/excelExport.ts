@@ -43,6 +43,9 @@ export function exportWorkbookToXlsx(state: AppState): void {
     Modelo: c.model,
     'N° de serie': c.serialNumber,
     'N° interno': c.internalNumber,
+    'UID NFC': (c.nfcUids ?? [])
+      .map((uid) => uid.match(/.{1,2}/g)?.join(':') ?? uid)
+      .join(', '),
     'Ultima Revision': c.lastInspection,
     'Prueba Hidrostática': c.hydrostaticTest ?? '',
     Estado: c.status,
@@ -57,6 +60,9 @@ export function exportWorkbookToXlsx(state: AppState): void {
     Modelo: a.model,
     'N° de serie': a.serialNumber,
     'N° interno': a.internalNumber,
+    'UID NFC': (a.nfcUids ?? [])
+      .map((uid) => uid.match(/.{1,2}/g)?.join(':') ?? uid)
+      .join(', '),
     'Ultima Revision': a.lastInspection,
     Sello: a.components?.sello ?? 'Operativo',
     'Pulmón': a.components?.pulmon ?? 'Operativo',

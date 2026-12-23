@@ -7,6 +7,7 @@ create table if not exists public.era_equipment (
   model text not null,
   serial_number text not null default '',
   internal_number text not null default '',
+  nfc_uids jsonb not null default '[]'::jsonb,
   last_inspection text not null default '',
   hydrostatic_test text not null default '',
   status text not null check (status in ('Operativo', 'No Operativo', 'Por Revisar')),

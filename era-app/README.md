@@ -109,11 +109,11 @@ Una vez abierta la URL con **HTTPS** (Opción 1 o 2):
 
 ## App nativa con lectura RFID/NFC
 
-La versión web sigue disponible como PWA. Para leer los UID de las etiquetas ISO 15693 desde iPhone o Android, se puede instalar la misma interfaz React dentro de Capacitor y usar el plugin nativo `@capgo/capacitor-nfc`.
+La pestaña **Escáner → Lectura y vínculo RFID / NFC** permite vincular uno o varios UID a un equipo existente. Al leer una etiqueta ya vinculada, la app abre ese equipo para la inspección rápida. Para vincular otro UID, acércalo al teléfono, busca el equipo por serie o número interno y confirma el vínculo. Desde la ficha abierta también se puede quitar una etiqueta.
 
-- La pestaña **Escáner → Prueba de lectura RFID / NFC** muestra hasta 10 UID leídos y no modifica el inventario.
-- En una app nativa, la lectura usa Core NFC en iOS (sesión de etiquetas ISO 15693) y NFC del sistema en Android. En Safari y otros navegadores iOS, Web NFC sigue sin estar disponible.
-- El proyecto iOS requiere macOS con Xcode para completar `npx cap sync ios`, compilar y firmar. El proyecto Android se puede abrir con Android Studio; el dispositivo debe tener NFC.
+Los UID quedan guardados junto al equipo localmente, se exportan a Excel y se sincronizan con Supabase. Si el proyecto Supabase ya tiene el esquema anterior, ejecuta una vez `supabase/add_equipment_nfc_uids.sql` en SQL Editor antes de sincronizar desde la versión actualizada. Las instalaciones nuevas pueden ejecutar el esquema completo `supabase/schema.sql`.
+
+En una app nativa, la lectura usa Core NFC en iOS (sesión de etiquetas ISO 15693) y NFC del sistema en Android. En Safari y otros navegadores iOS, Web NFC sigue sin estar disponible. El proyecto iOS requiere macOS con Xcode para compilar y firmar; el proyecto Android se puede compilar con Android Studio o Codemagic.
 - Para generar/sincronizar los recursos web y Android: `npm run cap:sync:android`.
 - Para sincronizar/abrir iOS desde macOS: `npm run cap:ios`.
 - Para compilar Android desde Android Studio, abre la carpeta `android` y ejecuta la configuración `app`. El build de depuración está en `android/app/build/outputs/apk/debug/app-debug.apk`.

@@ -18,6 +18,7 @@ export interface EquipmentItem {
   model: string;
   serialNumber: string;
   internalNumber: string;
+  nfcUids?: string[];
   lastInspection: string;
   hydrostaticTest?: string;
   status: EquipmentStatus;
@@ -51,7 +52,7 @@ export interface ChecklistSession {
 export interface HistoryEntry {
   id: string;
   timestamp: string;
-  action: 'Escaner' | 'Edicion' | 'Alta' | 'Checklist';
+  action: 'Escaner' | 'Edicion' | 'Alta' | 'Checklist' | 'NFC';
   equipmentId: string | null;
   equipmentType: string;
   serialNumber: string;
