@@ -1,0 +1,47 @@
+workflows:
+  bitacora-era-ios-testflight:
+    name: Bitacora ERA - iOS - TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    integrations:
+      # Create an App Store Connect API key integration with this exact name in Codemagic.
+      app_store_connect: codemagic
+
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: cl.septimacompania.bitacoraera
+      vars:
+        XCODE_PROJECT: era-app/ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+      node: 24
+      xcode: latest
+
+    scripts:
+      - name: Install web app dependencies
+        script: npm ci --prefix era-app
+
+      - name: Build web app
+        script: npm run build --prefix era-app
+
+      - name: Sync Capacitor iOS project and NFC plugin
+        script: cd era-app && npx cap sync ios
+
+      - name: Apply iOS signing profiles
+        script: xcode-project use-profiles --project "$XCODE_PROJECT"
+
+      - name: Build signed iOS app
+        script: |
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
