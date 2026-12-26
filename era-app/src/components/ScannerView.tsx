@@ -33,6 +33,7 @@ import {
   normalizeNfcUid,
   todayIso,
 } from '../utils/eraHelpers';
+import { playScanBeep, unlockScanAudio } from '../utils/scanSound';
 import { StatusBadge, TypeBadge } from './StatusBadge';
 
 interface ScannerViewProps {
@@ -115,6 +116,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
       setNfcMessage('Se detectó una etiqueta, pero no llegó un UID válido.');
       return;
     }
+    playScanBeep();
     setNfcReads((previous) =>
       previous.includes(uid) ? previous : [uid, ...previous].slice(0, 10),
     );
@@ -225,6 +227,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
   }, []);
 
   const startNfc = async () => {
+    unlockScanAudio();
     setNfcMessage('Acerca una etiqueta al teléfono. La prueba no escribe en ella.');
     setNfcReads([]);
 
